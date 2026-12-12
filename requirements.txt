@@ -1,0 +1,8 @@
+Flask
+dotenv
+azure-cosmos
+flask-sock
+simple-websocket
+apscheduler
+flask-cors
+gunicorn

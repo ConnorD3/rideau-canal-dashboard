@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rideau Skating Advisory</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load Chart.js -->
+  <script src="app.js" defer></script>
+  </head>
+<body>
+
+  <header>
+      <h1>Welcome to the Rideau canal skating safety advisory</h1>
+      <p>To decide whether it is safe for you to go skating today, please refer below for the conditions info and safety icons</p>
+      <ul class="icon-list">
+          <li>
+            <img src="safe_icon.png" alt="" width="24" height="24" style="background-color: green; border-radius: 50%">
+            <span>It is safe to skate</span>
+          </li>
+          <li>
+              <img src="caution_icon.png" alt="" width="24" height="24" style="background-color: yellow; border-radius: 50%">
+            <span>Exercise caution while skating</span>
+          </li>
+          <li>
+              <img src="danger_icon.png" alt="" width="24" height="24" style="background-color: red; border-radius: 50%">
+              <span>The conditions are too poor to skate safely</span>
+          </li>
+      </ul>
+      <div id="ws-status" class="ws-status">Live feed: Connecting...</div>
+  </header>
+
+  <main>
+    <!-- Pre-existing Section Cards -->
+    <section class="card-container">
+      <article class="card" id="north">
+        <div class="card-header"><h2>North Canal (Rideau Mall)</h2></div>
+        <p>Loading current ice conditions...</p>
+      </article>
+      <article class="card" id="pretoria">
+        <div class="card-header"><h2>Pretoria Bridge</h2></div>
+        <p>Loading current ice conditions...</p>
+      </article>
+      <article class="card" id="lansdowne">
+        <div class="card-header"><h2>Lansdowne/TD Place</h2></div>
+        <p>Loading current ice conditions...</p>
+      </article>
+    </section>
+
+    <!-- Hourly Trend Chart Section -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2>Canal Conditions Trend (Last Hour)</h2>
+        <label>
+          Metric:
+          <select id="metricSelector">
+            <option value="AvgIceThickness" selected>Avg Ice Thickness (cm)</option>
+            <option value="AvgSurfaceTemp">Avg Surface Temp (°C)</option>
+            <option value="AvgAirTemp">Avg Air Temp (°C)</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>North</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#16a34a"></span>Pretoria</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Lansdowne</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="conditionsChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+      <h3>For more information, please contact the NCC public safety office: </h3>
+      <p><strong>Phone: </strong>555-555-5555</p>
+      <p><strong>Email: </strong>safeIce@ncc.gov</p>
+  </footer>
