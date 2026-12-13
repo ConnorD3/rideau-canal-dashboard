@@ -1,4 +1,4 @@
-const API_BASE = "window.location.origin";
+const API_BASE = window.location.origin;
 const WS_PROTOCOL = window.location.protocol === "https:" ? "wss:" : "ws:";
     const WS_URL = `${WS_PROTOCOL}//${window.location.host}/ws`;
 
